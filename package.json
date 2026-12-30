@@ -1,0 +1,11 @@
+{
+  "name": "musicfree-windows-lite",
+  "version": "0.1.0",
+  "description": "A lightweight Windows music player with desktop lyrics",
+  "main": "main.js",
+  "author": "MusicFree Windows Lite",
+  "license": "MIT",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win portable" },
+  "devDependencies": { "electron": "^34.0.0", "electron-builder": "^25.1.8" },
+  "build": { "appId": "com.musicfree.windowslite", "productName": "MusicFree Lite", "asar": true, "win": { "target": [{ "target": "portable", "arch": ["x64"] }] }, "portable": { "artifactName": "MusicFree-Lite-${version}-portable.exe" }, "directories": { "output": "release" } }
+}
