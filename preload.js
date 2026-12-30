@@ -1,1 +1,2 @@
-const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('musicApi',{openFiles:()=>ipcRenderer.invoke('open-files'),toggleLyrics:v=>ipcRenderer.send('lyrics-window',v),updateLyrics:d=>ipcRenderer.send('lyrics-update',d),onLyrics:f=>ipcRenderer.on('lyrics-data',(_,d)=>f(d))});
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('musicApi',{openFiles:()=>ipcRenderer.invoke('open-files'),openFolder:()=>ipcRenderer.invoke('open-folder'),readLyrics:p=>ipcRenderer.invoke('read-lyrics',p),toggleLyrics:v=>ipcRenderer.send('lyrics-window',v),updateLyrics:d=>ipcRenderer.send('lyrics-update',d),onLyrics:f=>ipcRenderer.on('lyrics-data',(_,d)=>f(d))});
+
